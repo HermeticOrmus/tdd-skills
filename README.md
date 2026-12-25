@@ -15,6 +15,10 @@
   <img src="https://img.shields.io/badge/Claude_Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
 </p>
 
+<p align="center">
+  Install with one line: see <a href="#install">Install</a>.
+</p>
+
 ---
 
 ## The problem
@@ -43,28 +47,58 @@ Full discipline: [`CLAUDE.md`](CLAUDE.md). Worked walkthrough and patterns: [`EX
 
 ## Install
 
-### As a project CLAUDE.md
+### One line, as a Claude Code plugin
 
-Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
+This repository is a plugin marketplace with one plugin, `tdd`. From a shell:
+
+```bash
+claude plugin install tdd --marketplace HermeticOrmus/tdd-skills
+```
+
+Claude Code adds the marketplace and installs the plugin. The skill loads on demand as `tdd:tdd`.
+
+If your `claude plugin install` has no `--marketplace` option, use two lines:
+
+```bash
+claude plugin marketplace add HermeticOrmus/tdd-skills
+claude plugin install tdd@tdd-skills
+```
+
+### One line, with the `skills` CLI
+
+The [`skills`](https://skills.sh/docs) CLI of the open agent skills ecosystem reads the same [`skills/`](skills/) directory. It needs Node.js. This line copies the skill to `~/.claude/skills/tdd`:
+
+```bash
+npx skills add HermeticOrmus/tdd-skills --skill tdd --agent claude-code --global --yes
+```
+
+To see what the repository offers without installing anything:
+
+```bash
+npx skills add HermeticOrmus/tdd-skills --list
+```
+
+### By hand
+
+The fallback when you want neither tool.
+
+As a project `CLAUDE.md`: drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
 
 ```bash
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/tdd-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/tdd/`](skills/tdd/) for `~/.claude/skills/`. Copy or symlink the folder there and Claude Code will load it on demand.
+As a personal skill: the same content is packaged under [`skills/tdd/`](skills/tdd/). Clone the repository and copy the folder to `~/.claude/skills/`. Claude Code loads it on demand.
 
 ```bash
-cp -r skills/tdd ~/.claude/skills/tdd
+git clone https://github.com/HermeticOrmus/tdd-skills.git
+mkdir -p ~/.claude/skills && cp -r tdd-skills/skills/tdd ~/.claude/skills/tdd
 ```
 
-### As a `/tdd` slash command
-
-Drop the discipline into `~/.claude/commands/tdd.md` to invoke it as `/tdd` from any session.
+As a `/tdd` slash command: drop the discipline into `~/.claude/commands/tdd.md` to invoke it as `/tdd` from any session.
 
 ```bash
-curl -o ~/.claude/commands/tdd.md https://raw.githubusercontent.com/HermeticOrmus/tdd-skills/main/CLAUDE.md
+mkdir -p ~/.claude/commands && curl -o ~/.claude/commands/tdd.md https://raw.githubusercontent.com/HermeticOrmus/tdd-skills/main/CLAUDE.md
 ```
 
 ### In Cursor

@@ -1,0 +1,15 @@
+{
+  "name": "tdd-skills",
+  "description": "One plugin: the tdd skill for Claude Code.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "tdd",
+      "source": "./",
+      "description": "Test-driven development discipline: write the failing test first, then Red-Green-Refactor, one test at a time, for JavaScript/TypeScript and Python."
+    }
+  ]
+}
