@@ -1,0 +1,12 @@
+{
+  "name": "tdd",
+  "description": "Test-driven development discipline: write the failing test first, then Red-Green-Refactor, one test at a time, for JavaScript/TypeScript and Python.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/tdd-skills",
+  "repository": "https://github.com/HermeticOrmus/tdd-skills",
+  "license": "MIT",
+  "keywords": ["tdd", "testing", "red-green-refactor", "skills"]
+}
